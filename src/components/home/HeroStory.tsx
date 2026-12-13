@@ -11,13 +11,13 @@ export function HeroStory({ article }: { article: Article }) {
     return (
       <article className="group border-b border-rule pb-8" aria-labelledby="hero-title">
         <Kicker article={article} />
-        <h2 id="hero-title" className="mt-3 font-display text-[2.2rem] font-bold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+        <h2 id="hero-title" className="mt-3 font-display text-[1.85rem] font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl sm:leading-[1.06] lg:text-[3.6rem]">
           <ArticleLink article={article} className="headline-link">
             {article.title}
           </ArticleLink>
         </h2>
         {article.excerpt && (
-          <p className="mt-5 max-w-3xl font-serif text-lg leading-relaxed text-graphite first-letter:font-display first-letter:text-accent sm:text-xl">
+          <p className="mt-5 max-w-3xl font-serif text-lg leading-relaxed text-graphite sm:text-xl">
             {article.excerpt}
           </p>
         )}

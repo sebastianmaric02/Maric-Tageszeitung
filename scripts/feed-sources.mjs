@@ -16,8 +16,6 @@ export const FEED_SOURCES = [
 
   // ── Basel und Nordwestschweiz ──
   { id: "baz-basel", source: "Basler Zeitung", ressort: "basel", url: "https://partner-feeds.publishing.tamedia.ch/rss/bazonline/basel" },
-  { id: "bajour", source: "Bajour", ressort: "basel", url: "https://bajour.ch/feed" },
-  { id: "baz-region", source: "Basler Zeitung", ressort: "basel", url: "https://partner-feeds.publishing.tamedia.ch/rss/bazonline/basel-land" },
 
   // ── International ──
   { id: "nzz-international", source: "NZZ", ressort: "international", url: "https://www.nzz.ch/international.rss" },

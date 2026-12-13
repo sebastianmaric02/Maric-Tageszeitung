@@ -3,6 +3,9 @@ name: Website auf GitHub Pages veröffentlichen
 on:
   push:
     branches: [main]
+  # Stündlich neu bauen, damit die Schlagzeilen aktuell bleiben
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      - name: Aktuelle Schlagzeilen aus den RSS-Feeds laden
+        run: npm run feeds
       - run: npm run build
         env:
           GITHUB_PAGES: "true"

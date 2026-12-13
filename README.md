@@ -69,3 +69,12 @@ src/
 Der Workflow `.github/workflows/deploy-pages.yml` baut bei jedem Push auf `main` eine statische Version und veröffentlicht sie.
 Einmalig nötig: Repository → **Settings → Pages → Source: „GitHub Actions“**.
 Bei einem kostenlosen GitHub-Konto funktioniert Pages nur mit öffentlichen Repositories.
+
+## Nachrichtenquellen (RSS)
+
+Vor jedem Bau lädt `npm run feeds` (Script `scripts/fetch-feeds.mjs`) die Feeds aus `scripts/feed-sources.mjs`
+und schreibt `src/lib/data/live-feed.json`. Übernommen werden nur Schlagzeile, kurzer Anriss, Zeit, Quelle und
+Link – der Volltext bleibt beim Verlag. Auf GitHub läuft das stündlich automatisch.
+
+Lokal: `npm run feeds` und danach `npm run dev`. Ohne Feed-Daten zeigt die Website die Beispieldaten.
+Neue Quelle hinzufügen: Eintrag in `scripts/feed-sources.mjs` ergänzen.
