@@ -65,8 +65,8 @@ export const SCHEMA = {
         type: "object",
         properties: {
           headline: { type: "string", description: "Eigene, sachliche Schlagzeile, höchstens 12 Wörter" },
-          summary: { type: "string", description: "3 bis 5 Sätze, nur Fakten aus den Meldungen" },
-          keyPoints: { type: "array", items: { type: "string" }, description: "2 bis 4 Stichpunkte" },
+          summary: { type: "string", description: "6 bis 9 Sätze, nur Fakten aus den Meldungen" },
+          keyPoints: { type: "array", items: { type: "string" }, description: "3 bis 6 Stichpunkte" },
           ressort: { type: "string", enum: RESSORTS },
           itemIds: { type: "array", items: { type: "string" }, description: "IDs der verwendeten Meldungen" },
         },
@@ -85,7 +85,7 @@ Du erhältst Schlagzeilen und kurze Anrisse aus RSS-Feeds verschiedener Medien. 
 
 - Wähle die bis zu ${MAX_TOPICS} wichtigsten Themen. Gewichte Schweiz und Basel, Politik, Wirtschaft und grosse internationale Ereignisse höher als Vermischtes.
 - Fasse Meldungen verschiedener Quellen zum selben Thema zusammen. Ein Thema darf auch auf nur einer Meldung beruhen.
-- Schreibe eine eigene, sachliche Schlagzeile und eine Zusammenfassung von 3 bis 5 Sätzen in eigenen Worten. Übernimm keine Formulierungen wörtlich.
+- Schreibe eine eigene, sachliche Schlagzeile und eine ausführliche Zusammenfassung von 6 bis 9 Sätzen in eigenen Worten. Erkläre den Hintergrund, was passiert ist, wer betroffen ist und was als Nächstes ansteht, soweit das aus den Meldungen hervorgeht. Übernimm keine Formulierungen wörtlich.
 - Verwende ausschliesslich Informationen, die in den gelieferten Meldungen stehen. Ergänze nichts aus eigenem Wissen, spekuliere nicht und erfinde keine Zahlen, Namen oder Zitate. Wenn die Angaben dünn sind, bleibt die Zusammenfassung kurz.
 - Widersprechen sich Quellen, nenne das ausdrücklich.
 - Schreibe in Schweizer Rechtschreibung (ss statt ß), neutral, ohne Wertungen.
@@ -139,7 +139,7 @@ export function buildTopics(parsed, items) {
         id,
         headline: t.headline.trim(),
         summary: t.summary.trim(),
-        keyPoints: (Array.isArray(t.keyPoints) ? t.keyPoints : []).filter((k) => typeof k === "string" && k.trim()).slice(0, 5),
+        keyPoints: (Array.isArray(t.keyPoints) ? t.keyPoints : []).filter((k) => typeof k === "string" && k.trim()).slice(0, 6),
         ressort: RESSORTS.includes(t.ressort) ? t.ressort : sources.length ? byId.get(sources[0].id).ressort : "schweiz",
         sources,
         publishedAt: sources.map((s) => s.publishedAt).sort().at(-1),
