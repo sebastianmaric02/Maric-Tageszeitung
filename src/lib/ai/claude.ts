@@ -18,7 +18,7 @@
 import "server-only";
 
 export const claudeConfig = {
-  model: process.env.CLAUDE_MODEL ?? "claude-opus-5-5",
+  model: process.env.CLAUDE_MODEL ?? "claude-haiku-5-5",
   maxTokens: 16000,
 };
 
