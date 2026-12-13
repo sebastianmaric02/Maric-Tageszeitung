@@ -14,8 +14,8 @@ export function SiteFooter() {
               Unabhängig. Informiert. Hintergründig.
             </p>
             <p className="mt-4 max-w-sm font-sans text-xs leading-relaxed text-muted">
-              Private, nicht öffentliche Nachrichtenplattform. In dieser Entwicklungsphase werden ausschliesslich frei
-              erfundene Beispieldaten angezeigt.
+              Persönliche Nachrichtenübersicht. Schlagzeilen und Anrisse stammen aus den öffentlichen RSS-Feeds der
+              jeweiligen Medien; alle Rechte an den Inhalten liegen bei den Verlagen. Ein Klick führt zum Originalartikel.
             </p>
           </div>
           <nav aria-label="Ressorts in der Fusszeile">

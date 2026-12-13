@@ -23,7 +23,7 @@ export default async function RessortPage({ params }: { params: Params }) {
   const { ressort: slug } = await params;
   if (!isRessortSlug(slug)) notFound();
   const ressort = getRessort(slug)!;
-  const articles = await getArticlesByRessort(slug);
+  const articles = await getArticlesByRessort(slug, 40);
   const [first, ...rest] = articles;
 
   return (
@@ -35,7 +35,7 @@ export default async function RessortPage({ params }: { params: Params }) {
       </header>
 
       {articles.length === 0 ? (
-        <p className="mt-10 font-serif text-lg text-graphite">In diesem Ressort sind noch keine Beispielartikel vorhanden.</p>
+        <p className="mt-10 font-serif text-lg text-graphite">In diesem Ressort sind im Moment keine aktuellen Meldungen vorhanden.</p>
       ) : (
         <>
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
@@ -47,7 +47,7 @@ export default async function RessortPage({ params }: { params: Params }) {
                 Chronologie
               </h2>
               <div className="divide-y divide-rule">
-                {articles.map((a) => (
+                {articles.slice(0, 12).map((a) => (
                   <ArticleCard key={a.slug} article={a} variant="compact" withRessort={false} />
                 ))}
               </div>

@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Clock, Info, Link as LinkIcon, RefreshCw } from "lucide-react";
-import { getAllArticles, getArticleBySlug, getRelatedArticles } from "@/lib/articles";
+import { getArticleBySlug, getInternalArticles, getRelatedArticles } from "@/lib/articles";
 import { getRessort } from "@/lib/ressorts";
 import { formatDateTime, readingTime } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
 import { ArticleImage } from "@/components/article/ArticleImage";
 import { ArticleCard } from "@/components/article/ArticleCard";
-import { BookmarkButton } from "@/components/article/BookmarkButton";
+import { SaveButton } from "@/components/article/SaveButton";
 import { DemoBadge } from "@/components/article/DemoBadge";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const articles = await getAllArticles();
+  const articles = await getInternalArticles();
   return articles.map((a) => ({ slug: a.slug }));
 }
 
@@ -107,7 +107,14 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </span>
               </p>
             </div>
-            <BookmarkButton slug={article.slug} className="self-start sm:self-center" />
+            <SaveButton
+              variant="full"
+              slug={article.slug}
+              title={article.title}
+              href={`/artikel/${article.slug}`}
+              ressort={article.ressort}
+              className="self-start sm:self-center"
+            />
           </div>
 
           {/* Artikeltext */}

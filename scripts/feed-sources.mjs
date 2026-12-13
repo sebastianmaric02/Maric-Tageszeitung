@@ -13,12 +13,11 @@ export const FEED_SOURCES = [
   // ── Schweiz ──
   { id: "nzz-schweiz", source: "NZZ", ressort: "schweiz", url: "https://www.nzz.ch/schweiz.rss" },
   { id: "srf-schweiz", source: "SRF", ressort: "schweiz", url: "https://www.srf.ch/news/bnf/rss/1646" },
-  { id: "swissinfo", source: "Swissinfo", ressort: "schweiz", url: "https://www.swissinfo.ch/ger/rss/main" },
 
   // ── Basel und Nordwestschweiz ──
   { id: "baz-basel", source: "Basler Zeitung", ressort: "basel", url: "https://partner-feeds.publishing.tamedia.ch/rss/bazonline/basel" },
-  { id: "telebasel", source: "Telebasel", ressort: "basel", url: "https://telebasel.ch/feed" },
-  { id: "primenews", source: "Prime News", ressort: "basel", url: "https://primenews.ch/rss.xml" },
+  { id: "bajour", source: "Bajour", ressort: "basel", url: "https://bajour.ch/feed" },
+  { id: "baz-region", source: "Basler Zeitung", ressort: "basel", url: "https://partner-feeds.publishing.tamedia.ch/rss/bazonline/basel-land" },
 
   // ── International ──
   { id: "nzz-international", source: "NZZ", ressort: "international", url: "https://www.nzz.ch/international.rss" },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Archive, ArrowRight, BookOpen, Trash } from "lucide-react";
+import { Archive, ArrowRight, ArrowUpRight, BookOpen, Trash } from "lucide-react";
 import type { ArticleSummary } from "@/lib/articles";
 import type { ArchiveEntry } from "@/lib/types";
 import { readArchive, removeFromArchive, subscribeArchive } from "@/lib/archive";
@@ -27,9 +27,21 @@ export function ArchiveSection({ summaries, limit, showHeader = true }: Props) {
   }, []);
 
   const bySlug = new Map(summaries.map((s) => [s.slug, s]));
+  // Einträge enthalten eine Momentaufnahme; ältere Einträge ohne Titel werden über die Beispieldaten ergänzt
   const items = (entries ?? [])
-    .map((e) => ({ entry: e, article: bySlug.get(e.articleSlug) }))
-    .filter((x): x is { entry: ArchiveEntry; article: ArticleSummary } => Boolean(x.article));
+    .map((e) => {
+      const known = bySlug.get(e.articleSlug);
+      const title = e.title ?? known?.title;
+      if (!title) return null;
+      return {
+        entry: e,
+        title,
+        href: e.href ?? `/artikel/${e.articleSlug}`,
+        ressort: e.ressort ?? known?.ressort,
+        source: e.source,
+      };
+    })
+    .filter((x) => x !== null);
   const visible = typeof limit === "number" ? items.slice(0, limit) : items;
 
   return (
@@ -55,31 +67,39 @@ export function ArchiveSection({ summaries, limit, showHeader = true }: Props) {
           <div>
             <p className="font-serif text-lg text-ink">Ihr Archiv ist noch leer.</p>
             <p className="mt-1 font-sans text-sm text-muted">
-              Öffnen Sie einen Artikel und wählen Sie «Im Archiv speichern». Gespeicherte Artikel erscheinen hier – vorerst
+              Tippen Sie bei einer Meldung auf das Lesezeichen-Symbol. Gespeicherte Meldungen erscheinen hier – vorerst
               nur in diesem Browser, später synchronisiert über Supabase.
             </p>
           </div>
         </div>
       ) : (
         <ul className="divide-y divide-rule border-y border-rule">
-          {visible.map(({ entry, article }) => (
+          {visible.map(({ entry, title, href, ressort, source }) => (
             <li key={entry.articleSlug} className="flex items-start justify-between gap-4 py-4">
               <div>
                 <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                  {getRessort(article.ressort)?.name}
+                  {source ? `${source} · ` : ""}
+                  {ressort ? getRessort(ressort)?.name : ""}
                   <span className="ml-2 font-medium normal-case tracking-normal text-muted">
                     gespeichert am {formatShortDate(entry.savedAt)}
                   </span>
                 </p>
-                <Link href={`/artikel/${article.slug}`} className="mt-1 block font-serif text-lg font-semibold leading-snug text-ink hover:text-accent">
-                  {article.title}
-                </Link>
+                {href.startsWith("http") ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="mt-1 block font-serif text-lg font-semibold leading-snug text-ink hover:text-accent">
+                    {title}
+                    <ArrowUpRight className="ml-1 inline h-4 w-4 text-muted" aria-label="(externer Link)" />
+                  </a>
+                ) : (
+                  <Link href={href} className="mt-1 block font-serif text-lg font-semibold leading-snug text-ink hover:text-accent">
+                    {title}
+                  </Link>
+                )}
               </div>
               <button
                 type="button"
-                onClick={() => removeFromArchive(article.slug)}
+                onClick={() => removeFromArchive(entry.articleSlug)}
                 className="shrink-0 p-2 text-muted hover:text-accent"
-                aria-label={`«${article.title}» aus dem Archiv entfernen`}
+                aria-label={`«${title}» aus dem Archiv entfernen`}
               >
                 <Trash className="h-4 w-4" aria-hidden />
               </button>
