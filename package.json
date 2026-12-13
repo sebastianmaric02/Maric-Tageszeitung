@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "feeds": "node scripts/fetch-feeds.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
@@ -20,6 +21,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "fast-xml-parser": "^5.12.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
