@@ -11,7 +11,7 @@
  *
  * Umgebungsvariablen:
  *   ANTHROPIC_API_KEY        API-Schlüssel (ohne Schlüssel: nichts wird erzeugt)
- *   CLAUDE_MODEL             Modell (Standard: claude-opus-5-5)
+ *   CLAUDE_MODEL             Modell (Standard: claude-haiku-5-5)
  *   SUMMARY_INTERVAL_HOURS   Neu zusammenfassen höchstens alle X Stunden (Standard: 6)
  *   MONTHLY_BUDGET_USD       Kostenlimit pro Monat (Standard: 15)
  *
@@ -27,7 +27,7 @@ const CACHE_DIR = new URL("../.cache/", import.meta.url);
 const CACHE_FILE = new URL("../.cache/summaries.json", import.meta.url);
 const SPEND_FILE = new URL("../.cache/spend.json", import.meta.url);
 
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
 const INTERVAL_HOURS = Number(process.env.SUMMARY_INTERVAL_HOURS || 6);
 const MONTHLY_BUDGET_USD = Number(process.env.MONTHLY_BUDGET_USD || 15);
 const WINDOW_HOURS = 18;
@@ -204,7 +204,9 @@ async function main() {
   if (!process.env.ANTHROPIC_API_KEY) return keep("Kein ANTHROPIC_API_KEY gesetzt – keine neuen Zusammenfassungen");
 
   const ageHours = cached?.generatedAt ? (Date.now() - Date.parse(cached.generatedAt)) / 3600000 : Infinity;
-  if (ageHours < INTERVAL_HOURS) return keep(`Letzte Zusammenfassung ist ${ageHours.toFixed(1)} h alt (Intervall ${INTERVAL_HOURS} h)`);
+  // Wurde das Modell gewechselt, sofort neu zusammenfassen statt das Intervall abzuwarten
+  const modelChanged = cached && (cached.requestedModel ?? cached.model) !== MODEL;
+  if (ageHours < INTERVAL_HOURS && !modelChanged) return keep(`Letzte Zusammenfassung ist ${ageHours.toFixed(1)} h alt (Intervall ${INTERVAL_HOURS} h)`);
 
   const month = new Date().toISOString().slice(0, 7);
   const spend = await readJson(SPEND_FILE, {});
@@ -228,7 +230,7 @@ async function main() {
     spend[month] = spentThisMonth + cost;
     await writeFile(SPEND_FILE, JSON.stringify(spend, null, 2) + "\n");
 
-    const out = { generatedAt: new Date().toISOString(), model, topics };
+    const out = { generatedAt: new Date().toISOString(), model, requestedModel: MODEL, topics };
     await writeFile(OUTPUT_FILE, JSON.stringify(out, null, 2) + "\n");
     await writeFile(CACHE_FILE, JSON.stringify(out, null, 2) + "\n");
     log(
