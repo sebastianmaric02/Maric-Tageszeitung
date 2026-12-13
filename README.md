@@ -1,4 +1,4 @@
-# MARIC TAGESZEITUNG
+# Tageszeitung
 
 *Unabhängig. Informiert. Hintergründig.*
 

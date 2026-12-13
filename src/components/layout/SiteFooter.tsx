@@ -37,7 +37,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-rule pt-6 font-sans text-xs text-muted sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} MARIC TAGESZEITUNG · Privatausgabe</span>
+          <span>© {new Date().getFullYear()} Tageszeitung · Privatausgabe</span>
           <span>Version 0.1 · Entwicklungsphase 1</span>
         </div>
       </Container>
