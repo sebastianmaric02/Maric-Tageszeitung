@@ -15,9 +15,15 @@
 
 import { DEMO_ARTICLES, DEMO_BREAKING_NEWS } from "./data/demo-articles";
 import liveFeedJson from "./data/live-feed.json";
-import type { Article, BreakingNews, FeedItem, ImageTone, LiveFeed, RessortSlug } from "./types";
+import summariesJson from "./data/summaries.json";
+import type { Article, BreakingNews, FeedItem, ImageTone, LiveFeed, RessortSlug, SummaryFile, SummaryTopic } from "./types";
 
 const liveFeed = liveFeedJson as LiveFeed;
+const summaries = summariesJson as SummaryFile;
+
+/** Meldungs-ID → Thema der KI-Zusammenfassung */
+const SUMMARY_BY_ITEM = new Map<string, string>();
+for (const t of summaries.topics) for (const s of t.sources) SUMMARY_BY_ITEM.set(s.id, t.id);
 
 /** Ab dieser Anzahl Live-Meldungen werden die Beispieldaten ausgeblendet */
 const MIN_LIVE_ITEMS = 10;
@@ -60,6 +66,7 @@ function feedItemToArticle(item: FeedItem): Article {
     isAnalysis: item.ressort === "hintergrund",
     isDemo: false,
     external: { url: item.url, source: item.source },
+    summaryId: SUMMARY_BY_ITEM.get(item.id),
   };
 }
 
@@ -198,4 +205,10 @@ export async function getArticleSummaries(): Promise<ArticleSummary[]> {
     publishedAt,
     kicker,
   }));
+}
+
+/** «Das Wichtigste in Kürze» – KI-Zusammenfassungen (leer ohne API-Schlüssel) */
+export async function getSummaries(ressort?: RessortSlug): Promise<{ generatedAt: string | null; topics: SummaryTopic[] }> {
+  const topics = ressort ? summaries.topics.filter((t) => t.ressort === ressort) : summaries.topics;
+  return { generatedAt: summaries.generatedAt, topics };
 }

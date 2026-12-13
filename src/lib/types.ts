@@ -81,6 +81,8 @@ export interface Article {
     url: string;
     source: string;
   };
+  /** ID der KI-Zusammenfassung, zu der diese Meldung gehört */
+  summaryId?: string;
 }
 
 export interface BreakingNews {
@@ -129,4 +131,31 @@ export interface LiveFeed {
   generatedAt: string | null;
   sources: FeedSourceStatus[];
   items: FeedItem[];
+}
+
+/** Eine Meldung, auf der eine KI-Zusammenfassung beruht */
+export interface SummarySource {
+  id: string;
+  source: string;
+  title: string;
+  url: string;
+  imageUrl: string | null;
+  publishedAt: string;
+}
+
+/** Ein Thema aus «Das Wichtigste in Kürze» (erzeugt von scripts/summarize.mjs) */
+export interface SummaryTopic {
+  id: string;
+  headline: string;
+  summary: string;
+  keyPoints: string[];
+  ressort: RessortSlug;
+  sources: SummarySource[];
+  publishedAt: string;
+}
+
+export interface SummaryFile {
+  generatedAt: string | null;
+  model: string | null;
+  topics: SummaryTopic[];
 }

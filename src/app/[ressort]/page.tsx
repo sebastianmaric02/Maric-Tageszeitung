@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getArticlesByRessort } from "@/lib/articles";
+import { getArticlesByRessort, getSummaries } from "@/lib/articles";
+import { BriefingSection } from "@/components/briefing/BriefingSection";
 import { RESSORT_SLUGS, getRessort, isRessortSlug } from "@/lib/ressorts";
 import { Container } from "@/components/ui/Container";
 import { ArticleCard } from "@/components/article/ArticleCard";
@@ -25,6 +26,7 @@ export default async function RessortPage({ params }: { params: Params }) {
   const ressort = getRessort(slug)!;
   const articles = await getArticlesByRessort(slug, 40);
   const [first, ...rest] = articles;
+  const briefing = await getSummaries(slug);
 
   return (
     <Container className="pt-10">
@@ -53,6 +55,13 @@ export default async function RessortPage({ params }: { params: Params }) {
               </div>
             </aside>
           </div>
+
+          <BriefingSection
+            topics={briefing.topics}
+            generatedAt={briefing.generatedAt}
+            title={`Kurz erklärt: ${ressort.name}`}
+            limit={6}
+          />
 
           {rest.length > 0 && (
             <section aria-labelledby="more-title" className="mt-14">

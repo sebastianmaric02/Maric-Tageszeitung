@@ -79,3 +79,21 @@ Vorschaubild, das der Verlag im Feed mitliefert. Bilder werden nicht kopiert, so
 
 Lokal: `npm run feeds` und danach `npm run dev`. Ohne Feed-Daten zeigt die Website die Beispieldaten.
 Neue Quelle hinzufügen: Eintrag in `scripts/feed-sources.mjs` ergänzen.
+
+## KI-Zusammenfassungen (Claude)
+
+`npm run summaries` (Script `scripts/summarize.mjs`) lässt Claude aus den Schlagzeilen und Anrissen der letzten
+18 Stunden die bis zu 8 wichtigsten Themen bündeln und zusammenfassen («Das Wichtigste in Kürze», Seite `/kurz`).
+Grundlage sind nur die öffentlichen Feed-Daten, keine Volltexte. Jede Zusammenfassung ist als KI-Text gekennzeichnet
+und verlinkt alle Originalquellen.
+
+Einrichtung auf GitHub (Repository → Settings → Secrets and variables → Actions):
+
+| Name | Art | Bedeutung |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Secret | API-Schlüssel von console.anthropic.com (Pflicht) |
+| `CLAUDE_MODEL` | Variable | Modell, Standard `claude-opus-5-5` |
+| `SUMMARY_INTERVAL_HOURS` | Variable | Höchstens alle X Stunden neu zusammenfassen, Standard `6` |
+| `MONTHLY_BUDGET_USD` | Variable | Kostenlimit pro Monat, Standard `15` |
+
+Ohne Schlüssel bleibt die Website unverändert; die Bereiche für Zusammenfassungen werden dann ausgeblendet.
