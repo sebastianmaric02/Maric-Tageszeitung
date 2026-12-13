@@ -7,7 +7,7 @@ import { Archive, Menu, X } from "lucide-react";
 import { RESSORTS } from "@/lib/ressorts";
 import { cn } from "@/lib/format";
 
-const NAV_ITEMS = [{ href: "/", label: "Startseite" }, ...RESSORTS.map((r) => ({ href: `/${r.slug}`, label: r.name }))];
+const NAV_ITEMS = [{ href: "/", label: "Startseite" }, { href: "/kurz", label: "Kurz erklärt" }, ...RESSORTS.map((r) => ({ href: `/${r.slug}`, label: r.name }))];
 
 export function MainNav() {
   const pathname = usePathname();
@@ -20,16 +20,16 @@ export function MainNav() {
   return (
     <nav aria-label="Hauptnavigation" className="border-y border-ink">
       {/* Desktop / Tablet */}
-      <ul className="no-scrollbar hidden items-center justify-center gap-0 overflow-x-auto md:flex">
+      <ul className="no-scrollbar hidden items-center justify-center gap-0 overflow-x-auto xl:flex">
         {NAV_ITEMS.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "relative block whitespace-nowrap px-3 py-3 font-sans text-[13px] font-medium tracking-wide text-graphite transition-colors hover:text-accent lg:px-4",
+                "relative block whitespace-nowrap px-3 py-3 font-sans text-[13px] font-medium tracking-wide text-graphite transition-colors hover:text-accent",
                 isActive(item.href) &&
-                  "text-accent after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-accent lg:after:inset-x-4",
+                  "text-accent after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-accent",
               )}
             >
               {item.label}
@@ -52,7 +52,7 @@ export function MainNav() {
       </ul>
 
       {/* Smartphone */}
-      <div className="flex items-center justify-between md:hidden">
+      <div className="flex items-center justify-between xl:hidden">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -69,7 +69,7 @@ export function MainNav() {
         </Link>
       </div>
       {open && (
-        <ul id="mobile-menu" className="grid grid-cols-2 border-t border-rule pb-2 md:hidden">
+        <ul id="mobile-menu" className="grid grid-cols-2 gap-x-6 border-t border-rule pb-2 sm:grid-cols-3 xl:hidden">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <Link

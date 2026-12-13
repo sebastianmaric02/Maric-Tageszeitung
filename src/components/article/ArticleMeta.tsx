@@ -1,4 +1,5 @@
-import { Clock, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { Clock, ExternalLink, Sparkles } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { formatDate, formatSmartTime, formatTime, readingTime, cn } from "@/lib/format";
 import { SaveButton } from "./SaveButton";
@@ -33,6 +34,15 @@ export function ArticleMeta({
           <Clock className="h-3 w-3" aria-hidden />
           {readingTime(article.body)} Min.
         </span>
+      )}
+      {article.summaryId && (
+        <>
+          <span aria-hidden>·</span>
+          <Link href={`/kurz/#${article.summaryId}`} className="inline-flex items-center gap-1 font-medium text-accent hover:underline">
+            <Sparkles className="h-3 w-3" aria-hidden />
+            Kurz erklärt
+          </Link>
+        </>
       )}
       {withSave && (
         <SaveButton

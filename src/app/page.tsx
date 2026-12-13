@@ -5,8 +5,10 @@ import {
   getArticlesByRessorts,
   getLatestArticles,
   getLeadArticle,
+  getSummaries,
   getTopStories,
 } from "@/lib/articles";
+import { BriefingSection } from "@/components/briefing/BriefingSection";
 import { ArticleCard } from "@/components/article/ArticleCard";
 import { Container } from "@/components/ui/Container";
 import { HeroStory } from "@/components/home/HeroStory";
@@ -19,6 +21,7 @@ export default async function HomePage() {
   const lead = await getLeadArticle();
   const topStories = await getTopStories(4, [lead.slug]);
   const used = [lead.slug, ...topStories.map((a) => a.slug)];
+  const briefing = await getSummaries();
   const notUsed = (list: { slug: string }[]) => list.filter((a) => !used.includes(a.slug));
   const [latest, schweiz, basel, international, politik, wirtschaft, techWissen, analysen, summaries] = await Promise.all([
     getLatestArticles(10, used),
@@ -52,6 +55,8 @@ export default async function HomePage() {
           <LatestNews articles={latest} />
         </aside>
       </div>
+
+      <BriefingSection topics={briefing.topics} generatedAt={briefing.generatedAt} />
 
       <RessortSection id="schweiz" title="Schweiz" href="/schweiz" articles={notUsed(schweiz) as typeof schweiz} layout="feature-left" />
       <RessortSection id="basel" title="Basel und Nordwestschweiz" href="/basel" articles={basel} layout="feature-right" />
