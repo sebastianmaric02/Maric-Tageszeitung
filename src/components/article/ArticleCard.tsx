@@ -22,8 +22,9 @@ interface Props {
  *  compact    – Zeit + Titel, ohne Bild (Nachrichtenliste)
  *  text       – Titel + Anriss, ohne Bild
  *
- * Fremdmeldungen (RSS) werden immer ohne Bild gesetzt – es gibt kein
- * eigenes Bildmaterial, und Platzhalter wären bei echten Nachrichten irreführend.
+ * Fremdmeldungen (RSS) zeigen das Vorschaubild aus dem Feed. Fehlt es, wird
+ * die Meldung rein typografisch gesetzt – Platzhalter wären bei echten
+ * Nachrichten irreführend.
  */
 export function ArticleCard({ article, variant = "standard", withRessort = true, className }: Props) {
   if (variant === "compact") {
@@ -44,7 +45,8 @@ export function ArticleCard({ article, variant = "standard", withRessort = true,
     );
   }
 
-  if (article.external) {
+  // Fremdmeldungen ohne Bild aus dem Feed: rein typografisch
+  if (article.external && !article.image.src) {
     const big = variant === "feature";
     const small = variant === "horizontal";
     return (

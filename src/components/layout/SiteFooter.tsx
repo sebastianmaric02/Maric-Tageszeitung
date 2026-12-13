@@ -14,8 +14,8 @@ export function SiteFooter() {
               Unabhängig. Informiert. Hintergründig.
             </p>
             <p className="mt-4 max-w-sm font-sans text-xs leading-relaxed text-muted">
-              Persönliche Nachrichtenübersicht. Schlagzeilen und Anrisse stammen aus den öffentlichen RSS-Feeds der
-              jeweiligen Medien; alle Rechte an den Inhalten liegen bei den Verlagen. Ein Klick führt zum Originalartikel.
+              Persönliche Nachrichtenübersicht. Schlagzeilen, Anrisse und Vorschaubilder stammen aus den öffentlichen RSS-Feeds
+              der jeweiligen Medien und werden direkt von deren Servern geladen; alle Rechte an den Inhalten liegen bei den Verlagen. Ein Klick führt zum Originalartikel.
             </p>
           </div>
           <nav aria-label="Ressorts in der Fusszeile">

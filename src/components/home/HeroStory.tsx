@@ -10,6 +10,11 @@ export function HeroStory({ article }: { article: Article }) {
   if (article.external) {
     return (
       <article className="group border-b border-rule pb-8" aria-labelledby="hero-title">
+        {article.image.src && (
+          <ArticleLink article={article} tabIndex={-1} aria-hidden className="mb-5 block">
+            <ArticleImage image={article.image} ratio="hero" priority />
+          </ArticleLink>
+        )}
         <Kicker article={article} />
         <h2 id="hero-title" className="mt-3 font-display text-[1.85rem] font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl sm:leading-[1.06] lg:text-[3.6rem]">
           <ArticleLink article={article} className="headline-link">

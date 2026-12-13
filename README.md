@@ -73,8 +73,9 @@ Bei einem kostenlosen GitHub-Konto funktioniert Pages nur mit öffentlichen Repo
 ## Nachrichtenquellen (RSS)
 
 Vor jedem Bau lädt `npm run feeds` (Script `scripts/fetch-feeds.mjs`) die Feeds aus `scripts/feed-sources.mjs`
-und schreibt `src/lib/data/live-feed.json`. Übernommen werden nur Schlagzeile, kurzer Anriss, Zeit, Quelle und
-Link – der Volltext bleibt beim Verlag. Auf GitHub läuft das stündlich automatisch.
+und schreibt `src/lib/data/live-feed.json`. Übernommen werden nur Schlagzeile, kurzer Anriss, Zeit, Quelle, Link und das
+Vorschaubild, das der Verlag im Feed mitliefert. Bilder werden nicht kopiert, sondern direkt vom Verlag geladen
+(mit Vermerk „Bild: …“). Der Volltext bleibt beim Verlag. Auf GitHub läuft das stündlich automatisch.
 
 Lokal: `npm run feeds` und danach `npm run dev`. Ohne Feed-Daten zeigt die Website die Beispieldaten.
 Neue Quelle hinzufügen: Eintrag in `scripts/feed-sources.mjs` ergänzen.
