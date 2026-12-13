@@ -87,7 +87,7 @@ export const DEMO_ARTICLES: Article[] = [
     author: "Anna Beispiel (fiktiv)",
     tags: ["Energie", "Gemeinden", "Klima"],
     body: [
-      "Dieser Text ist ein Beispielartikel. Die Gemeinde Musterhausen existiert nicht; sie dient als Modell, um eine typische Titelgeschichte der MARIC TAGESZEITUNG darzustellen.",
+      "Dieser Text ist ein Beispielartikel. Die Gemeinde Musterhausen existiert nicht; sie dient als Modell, um eine typische Titelgeschichte der Tageszeitung darzustellen.",
       "Im Zentrum steht eine einfache Frage: Wie stellt eine mittelgrosse Gemeinde ihre Wärmeversorgung um, ohne die Haushalte finanziell zu überfordern? Der fiktive Gemeinderat hat dazu ein Konzept mit drei Etappen vorgelegt.",
       "## Drei Etappen, ein Ziel",
       "In der ersten Etappe sollen öffentliche Gebäude an einen Wärmeverbund angeschlossen werden. Danach folgen die Quartiere mit der dichtesten Bebauung, zuletzt die Aussenbezirke. Die Zahlen in diesem Beispiel sind frei gewählt und dienen nur der Illustration.",

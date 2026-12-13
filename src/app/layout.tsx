@@ -23,8 +23,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "MARIC TAGESZEITUNG – Unabhängig. Informiert. Hintergründig.",
-    template: "%s – MARIC TAGESZEITUNG",
+    default: "Tageszeitung – Unabhängig. Informiert. Hintergründig.",
+    template: "%s – Tageszeitung",
   },
   description: "Private digitale Qualitätszeitung. Unabhängig. Informiert. Hintergründig.",
   robots: { index: false, follow: false },

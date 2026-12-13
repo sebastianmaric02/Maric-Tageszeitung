@@ -37,7 +37,7 @@ export default async function HomePage() {
 
   return (
     <Container className="pt-8">
-      <h1 className="sr-only">MARIC TAGESZEITUNG – Startseite</h1>
+      <h1 className="sr-only">Tageszeitung – Startseite</h1>
 
       {/* Hauptgeschichte + Neueste Nachrichten */}
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
