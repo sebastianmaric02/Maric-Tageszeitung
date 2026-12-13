@@ -27,6 +27,9 @@ const parser = new XMLParser({
   trimValues: true,
   processEntities: true,
   htmlEntities: true,
+  // manche Feeds enthalten unescaptes HTML in der Beschreibung
+  unpairedTags: ["br", "hr", "img", "meta", "link", "input", "source", "wbr"],
+  maxNestedTags: 1000,
 });
 
 const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -161,12 +164,11 @@ async function main() {
     error,
   }));
 
-  for (const s of sources) {
-    const line = `${s.id}: ${s.ok ? `${s.count} Meldungen` : `FEHLER ${s.error}`}`;
-    console.log(line);
-    if (IN_ACTIONS) console.log(`::${s.ok && s.count > 0 ? "notice" : "warning"} title=Feed ${s.id}::${line}`);
-  }
-  console.log(`Gesamt: ${items.length} Meldungen aus ${sources.filter((s) => s.count > 0).length} Quellen`);
+  const lines = sources.map((s) => `${s.ok && s.count > 0 ? "OK " : "-- "} ${s.id}: ${s.ok ? `${s.count} Meldungen` : `FEHLER ${s.error}`}`);
+  const total = `Gesamt: ${items.length} Meldungen aus ${sources.filter((s) => s.count > 0).length} von ${sources.length} Quellen`;
+  console.log([...lines, total].join("\n"));
+  // Eine einzige Zusammenfassung als Annotation (GitHub zeigt nur wenige Annotationen pro Schritt)
+  if (IN_ACTIONS) console.log(`::notice title=Nachrichtenquellen::${[total, ...lines].join("%0A")}`);
 
   await writeFile(OUTPUT, JSON.stringify({ generatedAt: new Date().toISOString(), sources, items }, null, 2) + "\n");
 }

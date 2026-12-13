@@ -31,6 +31,14 @@ export function formatTime(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** Heute: „14:05“ – sonst „12.12., 14:05“ (bezogen auf den Zeitpunkt des Seitenbaus) */
+export function formatSmartTime(iso: string, now: Date = new Date()): string {
+  const day = (d: Date) =>
+    new Intl.DateTimeFormat(LOCALE, { day: "2-digit", month: "2-digit", timeZone: TIME_ZONE }).format(d);
+  const d = new Date(iso);
+  return day(d) === day(now) ? formatTime(iso) : `${day(d)}, ${formatTime(iso)}`;
+}
+
 export function formatShortDate(iso: string): string {
   return new Intl.DateTimeFormat(LOCALE, {
     day: "2-digit",

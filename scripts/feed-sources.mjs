@@ -16,9 +16,9 @@ export const FEED_SOURCES = [
   { id: "swissinfo", source: "Swissinfo", ressort: "schweiz", url: "https://www.swissinfo.ch/ger/rss/main" },
 
   // ── Basel und Nordwestschweiz ──
-  { id: "srf-basel", source: "SRF Regional", ressort: "basel", url: "https://www.srf.ch/news/bnf/rss/1952" },
   { id: "baz-basel", source: "Basler Zeitung", ressort: "basel", url: "https://partner-feeds.publishing.tamedia.ch/rss/bazonline/basel" },
-  { id: "bz-basel", source: "bz Basel", ressort: "basel", url: "https://www.bzbasel.ch/basel.rss" },
+  { id: "telebasel", source: "Telebasel", ressort: "basel", url: "https://telebasel.ch/feed" },
+  { id: "primenews", source: "Prime News", ressort: "basel", url: "https://primenews.ch/rss.xml" },
 
   // ── International ──
   { id: "nzz-international", source: "NZZ", ressort: "international", url: "https://www.nzz.ch/international.rss" },
@@ -49,7 +49,7 @@ export const FEED_SOURCES = [
 
   // ── Gesellschaft ──
   { id: "nzz-panorama", source: "NZZ", ressort: "gesellschaft", url: "https://www.nzz.ch/panorama.rss" },
-  { id: "srf-panorama", source: "SRF", ressort: "gesellschaft", url: "https://www.srf.ch/news/bnf/rss/1774" },
+  { id: "tagi-panorama", source: "Tages-Anzeiger", ressort: "gesellschaft", url: "https://partner-feeds.publishing.tamedia.ch/rss/tagesanzeiger/panorama" },
   { id: "watson", source: "watson", ressort: "gesellschaft", url: "https://www.watson.ch/api/1.0/rss/index.xml" },
 
   // ── Hintergrund ──
