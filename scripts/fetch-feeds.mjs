@@ -28,7 +28,7 @@ const parser = new XMLParser({
   processEntities: true,
   htmlEntities: true,
   // manche Feeds enthalten unescaptes HTML in der Beschreibung
-  unpairedTags: ["br", "hr", "img", "meta", "link", "input", "source", "wbr"],
+  unpairedTags: ["br", "hr", "img", "input", "wbr"],
   maxNestedTags: 1000,
 });
 
