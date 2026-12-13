@@ -63,3 +63,9 @@ src/
 
 - **Supabase:** `@supabase/supabase-js` installieren, `.env.local` nach `.env.example` anlegen, `src/lib/supabase/schema.sql` ausführen, Funktionen in `src/lib/articles.ts` umstellen.
 - **Claude API:** `@anthropic-ai/sdk` installieren, `ANTHROPIC_API_KEY` setzen, `src/lib/ai/claude.ts` implementieren.
+
+## Online-Veröffentlichung (GitHub Pages)
+
+Der Workflow `.github/workflows/deploy-pages.yml` baut bei jedem Push auf `main` eine statische Version und veröffentlicht sie.
+Einmalig nötig: Repository → **Settings → Pages → Source: „GitHub Actions“**.
+Bei einem kostenlosen GitHub-Konto funktioniert Pages nur mit öffentlichen Repositories.
