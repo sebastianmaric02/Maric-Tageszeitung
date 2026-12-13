@@ -1,0 +1,89 @@
+/**
+ * Zentrale Datentypen der MARIC TAGESZEITUNG.
+ * Die Struktur ist so gewählt, dass sie später 1:1 auf Supabase-Tabellen
+ * (articles, sources, archive_entries) abgebildet werden kann.
+ */
+
+export type RessortSlug =
+  | "schweiz"
+  | "basel"
+  | "international"
+  | "politik"
+  | "wirtschaft"
+  | "finanzen"
+  | "technologie"
+  | "wissen"
+  | "gesellschaft"
+  | "hintergrund";
+
+export interface Ressort {
+  slug: RessortSlug;
+  name: string;
+  /** Längerer Titel für Rubrikenköpfe, z. B. „Basel und Nordwestschweiz“ */
+  title: string;
+  description: string;
+}
+
+/** Farbstimmung für Platzhalter-Bilder, solange keine echten Bilder vorhanden sind */
+export type ImageTone =
+  | "alpine"
+  | "rhine"
+  | "slate"
+  | "sand"
+  | "forest"
+  | "night"
+  | "bordeaux"
+  | "paper";
+
+export interface ArticleImage {
+  /** Optionale echte Bild-URL. Ohne `src` wird ein gestalteter Platzhalter gezeigt. */
+  src?: string;
+  alt: string;
+  caption?: string;
+  credit: string;
+  tone: ImageTone;
+}
+
+export interface ArticleSource {
+  label: string;
+  /** Bei Beispieldaten absichtlich leer bzw. „#“ */
+  url?: string;
+}
+
+export interface Article {
+  id: string;
+  slug: string;
+  ressort: RessortSlug;
+  /** Kleine Dachzeile über dem Titel */
+  kicker: string;
+  title: string;
+  subtitle: string;
+  /** Kurzer Anriss für Teaser */
+  excerpt: string;
+  author: string;
+  publishedAt: string; // ISO 8601
+  updatedAt: string; // ISO 8601
+  image: ArticleImage;
+  /** Absätze; Zeilen, die mit „## “ beginnen, werden als Zwischentitel gesetzt */
+  body: string[];
+  sources: ArticleSource[];
+  tags: string[];
+  isBreaking?: boolean;
+  isLead?: boolean;
+  isAnalysis?: boolean;
+  /** Markiert Beispieldaten. Alle Demo-Artikel haben `true`. */
+  isDemo: boolean;
+}
+
+export interface BreakingNews {
+  id: string;
+  text: string;
+  time: string; // ISO 8601
+  href?: string;
+}
+
+export interface ArchiveEntry {
+  articleSlug: string;
+  savedAt: string; // ISO 8601
+  note?: string;
+}

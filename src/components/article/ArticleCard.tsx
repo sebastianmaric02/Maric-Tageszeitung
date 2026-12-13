@@ -1,0 +1,105 @@
+import Link from "next/link";
+import type { Article } from "@/lib/types";
+import { cn, formatTime } from "@/lib/format";
+import { ArticleImage } from "./ArticleImage";
+import { ArticleMeta } from "./ArticleMeta";
+import { Kicker } from "./Kicker";
+
+type Variant = "feature" | "standard" | "horizontal" | "compact" | "text";
+
+interface Props {
+  article: Article;
+  variant?: Variant;
+  withRessort?: boolean;
+  className?: string;
+}
+
+/**
+ * Teaser in mehreren Ausprägungen:
+ *  feature    – grosses Bild, grosser Titel, Untertitel
+ *  standard   – Bild oben, mittlerer Titel
+ *  horizontal – kleines Bild links, Titel rechts
+ *  compact    – Zeit + Titel, ohne Bild (Nachrichtenliste)
+ *  text       – Titel + Anriss, ohne Bild
+ */
+export function ArticleCard({ article, variant = "standard", withRessort = true, className }: Props) {
+  const href = `/artikel/${article.slug}`;
+
+  if (variant === "compact") {
+    return (
+      <article className={cn("group grid grid-cols-[3.25rem_1fr] gap-3 py-3", className)}>
+        <time dateTime={article.publishedAt} className="pt-0.5 font-sans text-xs font-semibold tabular-nums text-accent">
+          {formatTime(article.publishedAt)}
+        </time>
+        <div>
+          <Kicker article={article} withRessort={withRessort} />
+          <h3 className="font-serif text-[17px] font-semibold leading-snug text-ink">
+            <Link href={href} className="headline-link">
+              {article.title}
+            </Link>
+          </h3>
+        </div>
+      </article>
+    );
+  }
+
+  if (variant === "horizontal") {
+    return (
+      <article className={cn("group grid grid-cols-[7rem_1fr] gap-4 sm:grid-cols-[9rem_1fr]", className)}>
+        <Link href={href} tabIndex={-1} aria-hidden>
+          <ArticleImage image={article.image} ratio="classic" showLabel={false} sizes="150px" />
+        </Link>
+        <div>
+          <Kicker article={article} withRessort={withRessort} />
+          <h3 className="font-serif text-base font-semibold leading-snug text-ink sm:text-lg">
+            <Link href={href} className="headline-link">
+              {article.title}
+            </Link>
+          </h3>
+          <ArticleMeta article={article} className="mt-1.5" />
+        </div>
+      </article>
+    );
+  }
+
+  if (variant === "text") {
+    return (
+      <article className={cn("group", className)}>
+        <Kicker article={article} withRessort={withRessort} />
+        <h3 className="font-serif text-xl font-semibold leading-snug text-ink">
+          <Link href={href} className="headline-link">
+            {article.title}
+          </Link>
+        </h3>
+        <p className="mt-2 font-serif text-[15px] leading-relaxed text-graphite">{article.subtitle}</p>
+        <ArticleMeta article={article} className="mt-2" />
+      </article>
+    );
+  }
+
+  const isFeature = variant === "feature";
+  return (
+    <article className={cn("group", className)}>
+      <Link href={href} tabIndex={-1} aria-hidden className="block">
+        <ArticleImage image={article.image} ratio={isFeature ? "wide" : "classic"} sizes={isFeature ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"} />
+      </Link>
+      <div className="mt-3">
+        <Kicker article={article} withRessort={withRessort} />
+        <h3
+          className={cn(
+            "font-display font-bold leading-tight text-ink",
+            isFeature ? "text-2xl sm:text-3xl" : "text-xl",
+          )}
+        >
+          <Link href={href} className="headline-link">
+            {article.title}
+          </Link>
+        </h3>
+        <p className={cn("mt-2 font-serif leading-relaxed text-graphite", isFeature ? "text-[17px]" : "text-[15px]")}>
+          {isFeature ? article.subtitle : article.excerpt}
+        </p>
+        <ArticleMeta article={article} className="mt-2" />
+      </div>
+    </article>
+  );
+}
