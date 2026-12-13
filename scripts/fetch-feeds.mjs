@@ -67,6 +67,67 @@ function atomLink(link) {
   return typeof links[0] === "string" ? links[0] : links[0]?.["@href"];
 }
 
+const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i;
+
+function normalizeImageUrl(u) {
+  if (!u || typeof u !== "string") return null;
+  const url = u.trim().startsWith("//") ? `https:${u.trim()}` : u.trim();
+  return /^https:\/\//.test(url) ? url : null;
+}
+
+/**
+ * Sucht das Vorschaubild, das der Verlag selbst im Feed mitliefert:
+ * <enclosure>, <media:content>, <media:thumbnail>, Atom-Enclosure
+ * oder – als letzte Möglichkeit – das erste <img> in der Beschreibung.
+ * Bei mehreren Varianten wird die breiteste gewählt.
+ */
+export function pickImage(entry, htmlParts = []) {
+  const candidates = [];
+  const add = (url, width = 0) => {
+    const u = normalizeImageUrl(url);
+    if (u) candidates.push({ url: u, width: Number(width) || 0 });
+  };
+
+  for (const enc of asArray(entry.enclosure)) {
+    const type = String(enc?.["@type"] ?? "");
+    if (enc?.["@url"] && (type.startsWith("image") || (!type && IMAGE_EXT.test(enc["@url"])))) add(enc["@url"], enc["@width"]);
+  }
+  const media = [
+    ...asArray(entry["media:content"]),
+    ...asArray(entry["media:group"]).flatMap((g) => asArray(g?.["media:content"])),
+  ];
+  for (const m of media) {
+    const url = m?.["@url"];
+    if (!url) continue;
+    const type = String(m["@type"] ?? "");
+    const medium = String(m["@medium"] ?? "");
+    if (medium === "image" || type.startsWith("image") || (!medium && !type && IMAGE_EXT.test(url)) || (!medium && !type)) {
+      add(url, m["@width"]);
+    }
+  }
+  for (const t of [
+    ...asArray(entry["media:thumbnail"]),
+    ...asArray(entry["media:group"]).flatMap((g) => asArray(g?.["media:thumbnail"])),
+  ]) {
+    add(t?.["@url"], t?.["@width"]);
+  }
+  for (const l of asArray(entry.link)) {
+    if (typeof l === "object" && l["@rel"] === "enclosure" && String(l["@type"] ?? "").startsWith("image")) add(l["@href"]);
+  }
+  if (candidates.length === 0) {
+    for (const html of htmlParts) {
+      const m = /<img[^>]+src=["']([^"']+)["']/i.exec(String(html ?? ""));
+      if (m) {
+        add(decodeEntities(m[1]));
+        break;
+      }
+    }
+  }
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => b.width - a.width);
+  return candidates[0].url;
+}
+
 /** Wandelt RSS 2.0, RDF/RSS 1.0 und Atom in ein einheitliches Format um */
 export function parseFeed(xml) {
   const doc = parser.parse(xml);
@@ -76,6 +137,7 @@ export function parseFeed(xml) {
       link: text(i.link) || (typeof i.guid === "object" ? text(i.guid) : text(i.guid)),
       summary: text(i.description) || text(i["content:encoded"]),
       date: text(i.pubDate) || text(i["dc:date"]),
+      image: pickImage(i, [text(i.description), text(i["content:encoded"])]),
     }));
   }
   if (doc["rdf:RDF"]) {
@@ -84,6 +146,7 @@ export function parseFeed(xml) {
       link: text(i.link),
       summary: text(i.description),
       date: text(i["dc:date"]),
+      image: pickImage(i, [text(i.description)]),
     }));
   }
   if (doc.feed) {
@@ -92,6 +155,7 @@ export function parseFeed(xml) {
       link: atomLink(e.link) ?? "",
       summary: text(e.summary) || text(e.content),
       date: text(e.published) || text(e.updated),
+      image: pickImage(e, [text(e.content), text(e.summary)]),
     }));
   }
   throw new Error("Unbekanntes Feed-Format");
@@ -125,6 +189,7 @@ async function fetchSource(src) {
         sourceId: src.id,
         ressort: src.ressort,
         publishedAt: new Date(time).toISOString(),
+        imageUrl: r.image ?? null,
       };
     })
     .filter((x) => x && Date.parse(x.publishedAt) >= minTime && Date.parse(x.publishedAt) <= Date.now() + 3600 * 1000)
@@ -161,10 +226,13 @@ async function main() {
     ressort: src.ressort,
     ok: !error,
     count: list.length,
+    images: list.filter((i) => i.imageUrl).length,
     error,
   }));
 
-  const lines = sources.map((s) => `${s.ok && s.count > 0 ? "OK " : "-- "} ${s.id}: ${s.ok ? `${s.count} Meldungen` : `FEHLER ${s.error}`}`);
+  const lines = sources.map(
+    (s) => `${s.ok && s.count > 0 ? "OK " : "-- "} ${s.id}: ${s.ok ? `${s.count} Meldungen, ${s.images} mit Bild` : `FEHLER ${s.error}`}`,
+  );
   const total = `Gesamt: ${items.length} Meldungen aus ${sources.filter((s) => s.count > 0).length} von ${sources.length} Quellen`;
   console.log([...lines, total].join("\n"));
   // Eine einzige Zusammenfassung als Annotation (GitHub zeigt nur wenige Annotationen pro Schritt)
