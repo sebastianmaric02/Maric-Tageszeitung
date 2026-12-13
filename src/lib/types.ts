@@ -111,6 +111,8 @@ export interface FeedItem {
   sourceId: string;
   ressort: RessortSlug;
   publishedAt: string;
+  /** Vorschaubild aus dem Feed (wird direkt vom Verlag geladen) */
+  imageUrl?: string | null;
 }
 
 export interface FeedSourceStatus {
@@ -119,6 +121,7 @@ export interface FeedSourceStatus {
   ressort: string;
   ok: boolean;
   count: number;
+  images?: number;
   error: string | null;
 }
 
