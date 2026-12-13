@@ -93,7 +93,7 @@ Einrichtung auf GitHub (Repository → Settings → Secrets and variables → Ac
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Secret | API-Schlüssel von console.anthropic.com (Pflicht) |
 | `CLAUDE_MODEL` | Variable | Modell, Standard `claude-haiku-5-5` (günstig); `claude-opus-5-5` für die beste Qualität |
-| `SUMMARY_INTERVAL_HOURS` | Variable | Höchstens alle X Stunden neu zusammenfassen, Standard `6` |
+| `SUMMARY_INTERVAL_HOURS` | Variable | Höchstens alle X Stunden neu zusammenfassen, Standard `1` |
 | `MONTHLY_BUDGET_USD` | Variable | Kostenlimit pro Monat, Standard `15` |
 
 Ohne Schlüssel bleibt die Website unverändert; die Bereiche für Zusammenfassungen werden dann ausgeblendet.
