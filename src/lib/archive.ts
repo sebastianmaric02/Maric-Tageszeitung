@@ -3,10 +3,10 @@
 /**
  * Persönliches Nachrichtenarchiv.
  *
- * Phase 1: Speicherung im Browser (localStorage).
- * Später: Ersetzen durch Supabase-Tabelle `archive_entries`
- * (siehe src/lib/supabase/schema.sql). Die Komponenten verwenden nur
- * diese Funktionen, dadurch bleibt der Wechsel lokal.
+ * Phase 1: Speicherung im Browser (localStorage). Jeder Eintrag enthält eine
+ * Momentaufnahme (Titel, Link, Quelle), damit gespeicherte Meldungen auch
+ * dann lesbar bleiben, wenn sie nicht mehr im aktuellen Feed stehen.
+ * Später: Supabase-Tabelle `archive_entries` (siehe src/lib/supabase/schema.sql).
  */
 
 import type { ArchiveEntry } from "./types";
@@ -38,12 +38,13 @@ export function isArchived(slug: string): boolean {
   return readArchive().some((e) => e.articleSlug === slug);
 }
 
-export function toggleArchive(slug: string): boolean {
+/** Speichert bzw. entfernt einen Eintrag. Gibt zurück, ob er danach gespeichert ist. */
+export function toggleArchive(entry: Omit<ArchiveEntry, "savedAt">): boolean {
   const entries = readArchive();
-  const exists = entries.some((e) => e.articleSlug === slug);
+  const exists = entries.some((e) => e.articleSlug === entry.articleSlug);
   const next = exists
-    ? entries.filter((e) => e.articleSlug !== slug)
-    : [{ articleSlug: slug, savedAt: new Date().toISOString() }, ...entries];
+    ? entries.filter((e) => e.articleSlug !== entry.articleSlug)
+    : [{ ...entry, savedAt: new Date().toISOString() }, ...entries];
   writeArchive(next);
   return !exists;
 }

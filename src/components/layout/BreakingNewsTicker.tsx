@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Zap } from "lucide-react";
-import { getBreakingNews } from "@/lib/articles";
-import { formatTime } from "@/lib/format";
+import { getBreakingNews, isLiveMode } from "@/lib/articles";
+import { formatSmartTime } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
 
 export async function BreakingNewsTicker() {
@@ -16,7 +16,7 @@ export async function BreakingNewsTicker() {
       <Container className="flex items-stretch">
         <div className="flex shrink-0 items-center gap-1.5 bg-accent px-3 py-2 font-sans text-[11px] font-bold uppercase tracking-widest text-white sm:px-4">
           <Zap className="h-3.5 w-3.5" aria-hidden />
-          Eilmeldung
+          {isLiveMode() ? "Neueste" : "Eilmeldung"}
         </div>
         <div className="relative flex-1 overflow-hidden">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-accent-soft to-transparent" aria-hidden />
@@ -25,9 +25,13 @@ export async function BreakingNewsTicker() {
             {loop.map((item, i) => (
               <li key={`${item.id}-${i}`} aria-hidden={i >= items.length || undefined} className="flex items-center gap-2 whitespace-nowrap font-sans text-[13px]">
                 <time dateTime={item.time} className="font-semibold tabular-nums text-accent">
-                  {formatTime(item.time)}
+                  {formatSmartTime(item.time)}
                 </time>
-                {item.href ? (
+                {item.href?.startsWith("http") ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={i >= items.length ? -1 : undefined} className="text-ink hover:underline">
+                    {item.text}
+                  </a>
+                ) : item.href ? (
                   <Link href={item.href} tabIndex={i >= items.length ? -1 : undefined} className="text-ink hover:underline">
                     {item.text}
                   </Link>

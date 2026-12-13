@@ -73,6 +73,14 @@ export interface Article {
   isAnalysis?: boolean;
   /** Markiert Beispieldaten. Alle Demo-Artikel haben `true`. */
   isDemo: boolean;
+  /**
+   * Gesetzt bei Meldungen aus RSS-Feeds anderer Medien. Es werden nur
+   * Schlagzeile und Anriss gezeigt; der Link führt zum Originalartikel.
+   */
+  external?: {
+    url: string;
+    source: string;
+  };
 }
 
 export interface BreakingNews {
@@ -86,4 +94,36 @@ export interface ArchiveEntry {
   articleSlug: string;
   savedAt: string; // ISO 8601
   note?: string;
+  /** Momentaufnahme, damit gespeicherte Meldungen auch nach dem Verschwinden aus dem Feed lesbar bleiben */
+  title?: string;
+  href?: string;
+  source?: string;
+  ressort?: RessortSlug;
+}
+
+/** Eine Meldung, wie sie scripts/fetch-feeds.mjs in live-feed.json schreibt */
+export interface FeedItem {
+  id: string;
+  title: string;
+  excerpt: string;
+  url: string;
+  source: string;
+  sourceId: string;
+  ressort: RessortSlug;
+  publishedAt: string;
+}
+
+export interface FeedSourceStatus {
+  id: string;
+  source: string;
+  ressort: string;
+  ok: boolean;
+  count: number;
+  error: string | null;
+}
+
+export interface LiveFeed {
+  generatedAt: string | null;
+  sources: FeedSourceStatus[];
+  items: FeedItem[];
 }
