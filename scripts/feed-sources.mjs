@@ -28,6 +28,7 @@ export const FEED_SOURCES = [
 
   // ── Wirtschaft ──
   { id: "srf-wirtschaft", source: "SRF", ressort: "wirtschaft", url: "https://www.srf.ch/news/bnf/rss/1926" },
+  { id: "dw-wirtschaft", source: "Deutsche Welle", ressort: "finanzen", url: "https://rss.dw.com/xml/rss-de-eco" },
   { id: "tagesschau-wirtschaft", source: "Tagesschau", ressort: "wirtschaft", url: "https://www.tagesschau.de/wirtschaft/index~rss2.xml" },
 
   // ── Finanzen ──
