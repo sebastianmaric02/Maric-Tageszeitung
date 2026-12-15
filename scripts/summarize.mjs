@@ -32,7 +32,7 @@ const INTERVAL_HOURS = Number(process.env.SUMMARY_INTERVAL_HOURS || 1);
 const MONTHLY_BUDGET_USD = Number(process.env.MONTHLY_BUDGET_USD || 15);
 const WINDOW_HOURS = 18;
 const MAX_ITEMS = 120;
-const MAX_TOPICS = 10;
+const MAX_TOPICS = 12;
 const IN_ACTIONS = process.env.GITHUB_ACTIONS === "true";
 
 /** Preise in USD pro 1 Mio. Tokens (Eingabe, Ausgabe) – für das Kostenlimit */
@@ -83,7 +83,7 @@ export const SYSTEM_PROMPT = `Du bist Redaktorin bzw. Redaktor der Tageszeitung,
 
 Du erhältst Schlagzeilen und kurze Anrisse aus RSS-Feeds verschiedener Medien. Daraus erstellst du «Das Wichtigste in Kürze»:
 
-- Wähle die bis zu ${MAX_TOPICS} wichtigsten Themen. Lege besonderes Gewicht auf Aussenpolitik: Krieg und Konflikte, Diplomatie, internationale Beziehungen, Sanktionen und Entwicklungen in Europa und der Welt. Mindestens 4 Themen sollen aus diesem Bereich stammen, sofern die Meldungen das hergeben; diese Themen bekommen ressort "international". Gewichte danach Schweiz und Basel, Politik und Wirtschaft höher als Vermischtes.
+- Wähle die bis zu ${MAX_TOPICS} wichtigsten Themen. Lege besonderes Gewicht auf Welt und Aussenpolitik: Krieg und Konflikte, Diplomatie, internationale Beziehungen, Sanktionen und Entwicklungen in Europa und der Welt. Ebenfalls sehr wichtig sind Politik (Schweiz und international) sowie Finanzen und Wirtschaft (Märkte, Zinsen, Konjunktur, Unternehmen, Inflation). Wenn die Meldungen es hergeben, sollen mindestens 4 Themen aus der Welt und Aussenpolitik stammen (Ressort "international"), mindestens 3 aus Politik und mindestens 2 aus Wirtschaft oder Finanzen (Ressort "wirtschaft" bzw. "finanzen"). Vermischtes kommt nur ganz zuletzt.
 - Fasse Meldungen verschiedener Quellen zum selben Thema zusammen. Ein Thema darf auch auf nur einer Meldung beruhen.
 - Schreibe eine eigene, sachliche Schlagzeile und eine ausführliche Zusammenfassung von etwa 20 Sätzen in eigenen Worten. Nenne konkret, was passiert ist, wer beteiligt oder betroffen ist, wann und wo es geschah, welche Zahlen und Fakten genannt werden, welcher Hintergrund die Lage erklärt und was als Nächstes ansteht, soweit das aus den Meldungen hervorgeht. Die Stichpunkte sollen je eine konkrete Information enthalten, keine Allgemeinplätze. Übernimm keine Formulierungen wörtlich.
 - Verwende ausschliesslich Informationen, die in den gelieferten Meldungen stehen. Ergänze nichts aus eigenem Wissen, spekuliere nicht und erfinde keine Zahlen, Namen oder Zitate. Wenn die Angaben dünn sind, bleibt die Zusammenfassung kurz.
