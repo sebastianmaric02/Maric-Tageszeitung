@@ -55,7 +55,7 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           mkdir -p .piper
           [ -x .piper/venv/bin/python3 ] || python3 -m venv .piper/venv
-          .piper/venv/bin/pip install -q piper-tts
+          .piper/venv/bin/pip install -q piper-tts edge-tts
           B=https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high
           [ -f .piper/de_DE-thorsten-high.onnx ] || curl -fsSL -o .piper/de_DE-thorsten-high.onnx "$B/de_DE-thorsten-high.onnx"
           [ -f .piper/de_DE-thorsten-high.onnx.json ] || curl -fsSL -o .piper/de_DE-thorsten-high.onnx.json "$B/de_DE-thorsten-high.onnx.json"
