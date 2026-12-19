@@ -44,6 +44,11 @@ jobs:
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           SUMMARY_INTERVAL_HOURS: ${{ vars.SUMMARY_INTERVAL_HOURS }}
           MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD }}
+      - name: Tagesmeldung als Audiodatei erstellen
+        run: npm run audio
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE }}
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
