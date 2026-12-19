@@ -44,11 +44,24 @@ jobs:
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           SUMMARY_INTERVAL_HOURS: ${{ vars.SUMMARY_INTERVAL_HOURS }}
           MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD }}
+      # Sprachausgabe (Piper, kostenlos, ohne Schlüssel): Programm und Stimme werden zwischengespeichert
+      - uses: actions/cache@v4
+        with:
+          path: .piper
+          key: piper-thorsten-high-v1
+      - name: Piper und deutsche Stimme vorbereiten
+        continue-on-error: true
+        run: |
+          mkdir -p .piper
+          [ -x .piper/venv/bin/python3 ] || python3 -m venv .piper/venv
+          .piper/venv/bin/pip install -q piper-tts
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high
+          [ -f .piper/de_DE-thorsten-high.onnx ] || curl -fsSL -o .piper/de_DE-thorsten-high.onnx "$B/de_DE-thorsten-high.onnx"
+          [ -f .piper/de_DE-thorsten-high.onnx.json ] || curl -fsSL -o .piper/de_DE-thorsten-high.onnx.json "$B/de_DE-thorsten-high.onnx.json"
       - name: Tagesmeldung als Audiodatei erstellen
         run: npm run audio
         env:
-          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
-          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE }}
+          PIPER_PYTHON: .piper/venv/bin/python3
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
