@@ -4,6 +4,8 @@ import { getSummaries } from "@/lib/articles";
 import { Container } from "@/components/ui/Container";
 import { SummaryCard } from "@/components/briefing/SummaryCard";
 import { AiDisclaimer } from "@/components/briefing/AiNotice";
+import { ReadAloud } from "@/components/briefing/ReadAloud";
+import { speechParagraphs } from "@/components/briefing/BriefingSection";
 
 export const metadata: Metadata = { title: "Das Wichtigste in Kürze" };
 
@@ -18,6 +20,7 @@ export default async function KurzPage() {
         </p>
         <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">Das Wichtigste in Kürze</h1>
         <AiDisclaimer generatedAt={generatedAt} className="mt-4 max-w-2xl text-sm" />
+        <ReadAloud paragraphs={speechParagraphs(topics)} className="mt-6" />
       </header>
 
       {topics.length === 0 ? (
