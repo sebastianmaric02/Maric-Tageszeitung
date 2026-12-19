@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "feeds": "node scripts/fetch-feeds.mjs",
-    "summaries": "node scripts/summarize.mjs"
+    "summaries": "node scripts/summarize.mjs",
+    "audio": "node scripts/audio.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
