@@ -3,6 +3,12 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import type { SummaryTopic } from "@/lib/types";
 import { AiDisclaimer } from "./AiNotice";
 import { SummaryCard } from "./SummaryCard";
+import { ReadAloud } from "./ReadAloud";
+
+/** Text zum Vorlesen: Schlagzeile und Zusammenfassung je Thema */
+export function speechParagraphs(topics: SummaryTopic[]): string[] {
+  return topics.map((t) => `${t.headline}. ${t.summary}`);
+}
 
 interface Props {
   topics: SummaryTopic[];
@@ -27,6 +33,7 @@ export function BriefingSection({ topics, generatedAt, title = "Das Wichtigste i
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </Link>
       </div>
+      <ReadAloud paragraphs={speechParagraphs(shown)} className="mb-8" />
       <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
         {shown.map((t) => (
           <SummaryCard key={t.id} topic={t} />
