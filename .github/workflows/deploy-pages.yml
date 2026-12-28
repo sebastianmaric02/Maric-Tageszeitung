@@ -5,7 +5,8 @@ on:
     branches: [main]
   # Stündlich neu bauen, damit die Schlagzeilen aktuell bleiben
   schedule:
-    - cron: "17 * * * *"
+    # GitHub verzögert geplante Läufe oft; zwei Versuche pro Stunde erhöhen die Chance auf mindestens einen Lauf pro Stunde
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
